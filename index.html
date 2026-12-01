@@ -12,7 +12,20 @@ body.shooting main{padding-top:8px}body.shooting main>header,body.shooting .prog
 #capture{min-height:58px;padding:10px 6px;margin:4px 0 8px;font-size:clamp(19px,5.6vw,26px)}#step2 .fields{gap:5px;margin:4px 0}#step2 .fields input{padding:6px;margin-top:2px}#zoomLine{margin:8px 0}#zoomLine input{min-width:0}
 @media(max-height:530px){#step2 .stage{width:min(100%,340px,calc(max(160px,100dvh - 205px)*.5625))}}
 
-</style></head><body><main><header><small>ENJOY THE RIDE 生涯騎士</small><h1>2026 輕檔會師入場證</h1><div class="instructions"><h2>領證操作說明</h2><p>完成領證上傳至任意個人社群帳號並貼上活動分享文字</p><p class="reward">即可領取 2026輕檔會師紀念品與抽獎券</p></div></header>
+
+.finishLead{font-size:15px;color:#c7f875;font-weight:800;margin:6px 0 12px}
+.claimGuide{margin:16px 0 8px;padding:14px 12px;border:1px solid #718b50;border-radius:14px;background:#1b271f}
+.claimGuide h2{font-size:clamp(18px,5vw,23px);line-height:1.35;margin:0 0 12px;color:#c7f875;font-weight:900}
+.claimStep{padding:12px 0;border-top:1px solid #435442}.claimStep:last-child{padding-bottom:2px}
+.claimStep h3{display:flex;align-items:center;gap:8px;font-size:18px;line-height:1.4;margin:0 0 8px;color:#f5f8f0;font-weight:900}
+.claimStep h3 span{flex:none;display:inline-grid;place-items:center;width:27px;height:27px;background:#c7f875;color:#172012;border-radius:7px;font-size:16px;font-weight:900}
+.claimStep p{font-size:16px;line-height:1.6;color:#e5eee2;margin:4px 0 8px}.claimStep strong{color:#c7f875;font-weight:900}
+.claimStep .publicNotice{background:#c7f875;color:#172012;border-radius:8px;font-size:19px;text-align:center;font-weight:900;padding:9px 5px;margin:10px 0}
+.claimStep .copy{background:#c7f875;color:#172012;font-size:18px;font-weight:900;min-height:52px;margin:4px 0 0}
+.claimStep .controls{margin:8px 0 0}.claimStep .controls button{font-size:16px}
+
+
+</style></head><body><main><header><small>ENJOY THE RIDE 生涯騎士</small><h1>2026 輕檔會師入場證</h1><div class="instructions"><h2>領證操作說明</h2><p>生成入場證後，複製活動分享文字，將入場證與文字發布至任意個人社群帳號（FB、IG、Threads 等），並設定為公開。</p><p class="reward">至服務台出示公開貼文，即可領取2026輕檔會師紀念鋁貼、會師抽獎券、闖關集點卡、會師紀念貼紙一套。限量1000組，12/6(日) 10:00開始兌換，發完為止。</p></div></header>
 <nav class="progress" aria-label="領證進度"><span id="p1" aria-current="step">1 選款</span><span id="p2">2 拍攝</span><span id="p3">3 分享</span></nav><section id="step1"><h2 class="step"><span>01</span> 選擇入場證款式</h2><div class="modes" aria-label="拍攝模式"><button data-mode="selfie" class="active"><b>01 / SELFIE</b>會師自拍</button><button data-mode="bike"><b>02 / BIKE PASSPORT</b>愛車身分證</button><button data-mode="sticker"><b>03 / CHECK IN</b>偷跑打卡中</button><button data-mode="mag"><b>04 / CARE</b>環警監 關心您</button></div><p>選擇喜歡的款式，即可前往拍攝。</p><button class="primary wide" id="next">選好了，開始拍攝 →</button></section>
 <section id="step2" hidden><div class="shootHead"><button class="back" id="back1">‹ 返回選款</button><h2 class="step"><span>02</span> 拍照或選擇相簿照片</h2></div><div class="controls"><button id="start" class="primary">開啟相機</button><button id="flip">切換前／後鏡頭</button><button id="upload">選擇相簿照片</button><button id="stop">關閉相機</button></div><input id="file" type="file" accept="image/*" hidden><video id="video" playsinline muted autoplay></video>
 <p id="status" role="status">請開啟相機，或選擇相簿中的照片。</p>
@@ -20,9 +33,14 @@ body.shooting main{padding-top:8px}body.shooting main>header,body.shooting .prog
 <div id="stage" class="stage"><canvas id="canvas" width="1080" height="1920" aria-label="入場證即時預覽"></canvas></div>
 <div id="stickerFields" hidden><p id="overlayHelp">單指移動・雙指縮放旋轉印章</p><button id="resetOverlay" type="button" class="back">重設圖樣</button></div>
 <button id="capture" class="primary" disabled>決定! 生成入場證!!</button><button id="retake" class="retake" disabled hidden>重新拍攝</button>
-<label class="slider" id="zoomLine" hidden>照片縮放<input id="zoom" type="range" min="1" max="2" step="0.05" value="1"></label></section><section id="step3" hidden><button class="back" id="back2">‹ 返回調整照片</button><h2 class="step" id="shareStep"><span>03</span> 入場證完成！</h2><p>請先複製活動分享文字，再儲存或分享入場證。</p><div id="resultCard"><img id="resultPreview" alt="生成的會師入場證"></div><p>複製活動分享文字，再將入場證發布至個人社群帳號，設定為公開。</p><button id="copy" class="copy">複製活動分享文字</button><div class="controls"><button id="save" disabled>儲存入場證</button><button id="share" disabled>分享入場證</button></div><p class="claim">至服務台出示公開分享畫面，即可領取會師紀念品與抽獎券。</p>
-<section id="saveArea" hidden><p>若手機未直接儲存，請長按下方照片儲存，或使用下載連結。</p><img id="savePreview" alt="生成的會師入場證"><a id="download" class="button" download="2026-lite-entry-pass.jpg">下載入場證 JPG</a></section></section>
-<footer><p><a href="https://www.enjoytheridelife.com/" style="color:#c7f875">活動官網 ↗</a></p><p class="fine">2026 輕檔會師領證APP｜照片只在你的裝置處理，不會自動上傳。請持個人社群分享入場證，並設定為『公開』的畫面至服務台領取會師紀念品與抽獎券。若社群內建瀏覽器無法開啟相機，請改用 Safari 或 Chrome。</p></footer></main>
+<label class="slider" id="zoomLine" hidden>照片縮放<input id="zoom" type="range" min="1" max="2" step="0.05" value="1"></label></section><section id="step3" hidden><button class="back" id="back2">‹ 返回調整照片</button><h2 class="step" id="shareStep"><span>03</span> 入場證完成！</h2><p class="finishLead">再完成下方 3 個步驟，即可領取會師紀念品！</p><div id="resultCard"><img id="resultPreview" alt="生成的會師入場證"></div>
+<div class="claimGuide" aria-label="紀念品領取步驟">
+<h2>完成社群打卡・領取會師好禮</h2>
+<section class="claimStep"><h3><span>1</span> 複製活動分享文字</h3><p>點擊下方按鈕，複製指定活動文字與標籤。</p><button id="copy" class="copy">複製活動分享文字</button></section>
+<section class="claimStep"><h3><span>2</span> 上傳入場證並公開發文</h3><p>將入場證圖片上傳至<strong>任意個人社群帳號</strong>，如 FB、IG、Threads 等，貼上剛才複製的活動分享文字。</p><p class="publicNotice">務必將貼文設定為「公開」！</p><div class="controls"><button id="save" disabled>儲存入場證</button><button id="share" disabled>分享入場證</button></div></section>
+<section class="claimStep"><h3><span>3</span> 出示公開貼文・領取好禮</h3><p>至會師服務台，將<strong>已公開發布的入場證貼文畫面</strong>出示給工作人員確認，即可領取：<strong>『2026輕檔會師紀念鋁貼、會師抽獎券、闖關集點卡、會師紀念貼紙』</strong>一套，<strong>限量1000組，12/6(日) 10:00開始兌換，發完為止。</strong></p></section></div>
+<section id="saveArea" hidden><p>若手機未直接儲存，請長按下方照片儲存，或使用下載連結。</p><img id="savePreview" alt="生成的會師入場證"><a id="download" class="button" download="2026-lite-entry-pass.png">下載入場證 PNG</a></section></section>
+<footer><p><a href="https://www.enjoytheridelife.com/" style="color:#c7f875">活動官網 ↗</a></p><p class="fine">2026 輕檔會師領證APP｜照片只在你的裝置處理，不會自動上傳。請至服務台向工作人員出示包含入場證與活動分享文字的公開社群貼文，領取2026輕檔會師紀念鋁貼、會師抽獎券、闖關集點卡、會師紀念貼紙一套。限量1000組，12/6(日) 10:00開始兌換，發完為止。若社群內建瀏覽器無法開啟相機，請改用 Safari 或 Chrome。</p></footer></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), c=$('canvas'), ctx=c.getContext('2d'), v=$('video'), W=c.width,H=c.height;
@@ -70,9 +88,9 @@ c.addEventListener('pointermove',e=>{if(!points.has(e.pointerId)||!gesture)retur
 ['pointerup','pointercancel','lostpointercapture'].forEach(t=>c.addEventListener(t,e=>{points.delete(e.pointerId);initGesture();}));
 fields.forEach(id=>$(id).addEventListener('input',clearResult));
 $('resetOverlay').onclick=()=>{if(activeOverlay()){Object.assign(activeOverlay(),defaults[mode]);syncOverlayFields();clearResult();}};$('zoom').oninput=clearResult;
-$('capture').onclick=()=>{if(!source&&!frozen)return;clearResult();if(!frozen){const b=document.createElement('canvas');b.width=W;b.height=H;cover(b.getContext('2d'),source,source===v&&mirror,source===v?1:Number($('zoom').value));frozen=b;if(stream){cameraSeq++;stream.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null;source=b;}}draw();const rev=revision;c.toBlob(blob=>{if(rev!==revision)return;if(!blob){status('生成失敗，請再試一次。');return;}output=blob;outputUrl=URL.createObjectURL(blob);$('savePreview').src=outputUrl;$('resultPreview').src=outputUrl;$('download').href=outputUrl;$('save').disabled=false;$('share').disabled=false;status('入場證已生成！');sync();showStep(3);},'image/jpeg',.94);};
+$('capture').onclick=()=>{if(!source&&!frozen)return;clearResult();if(!frozen){const b=document.createElement('canvas');b.width=W;b.height=H;cover(b.getContext('2d'),source,source===v&&mirror,source===v?1:Number($('zoom').value));frozen=b;if(stream){cameraSeq++;stream.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null;source=b;}}draw();const rev=revision;c.toBlob(blob=>{if(rev!==revision)return;if(!blob){status('生成失敗，請再試一次。');return;}output=blob;outputUrl=URL.createObjectURL(blob);$('savePreview').src=outputUrl;$('resultPreview').src=outputUrl;$('download').href=outputUrl;$('save').disabled=false;$('share').disabled=false;status('入場證已生成！');sync();showStep(3);},'image/png');};
 $('retake').onclick=()=>{frozen=null;clearResult();source=null;sync();openCamera();};$('save').onclick=()=>{if(!output)return;$('saveArea').hidden=false;$('download').click();$('saveArea').scrollIntoView({behavior:'smooth',block:'nearest'});};
 const shareText='我在 2026 輕檔車俱樂部全國大會師\n#輕檔車俱樂部 #開心玩車';
-$('share').onclick=async()=>{if(!output)return;const f=new File([output],'2026-lite-entry-pass.jpg',{type:'image/jpeg'});try{if(navigator.canShare?.({files:[f]})&&navigator.share){await navigator.share({files:[f]});}else{$('saveArea').hidden=false;$('saveArea').scrollIntoView({block:'nearest'});}}catch(e){if(e.name!=='AbortError'){ $('saveArea').hidden=false;$('saveArea').scrollIntoView({block:'nearest'});}}};
+$('share').onclick=async()=>{if(!output)return;const f=new File([output],'2026-lite-entry-pass.png',{type:'image/png'});try{if(navigator.canShare?.({files:[f]})&&navigator.share){await navigator.share({files:[f]});}else{$('saveArea').hidden=false;$('saveArea').scrollIntoView({block:'nearest'});}}catch(e){if(e.name!=='AbortError'){ $('saveArea').hidden=false;$('saveArea').scrollIntoView({block:'nearest'});}}};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(shareText);status('活動分享文字已複製。');$('copy').textContent='已複製活動分享文字 ✓';setTimeout(()=>{$('copy').textContent='複製活動分享文字';},2200);}catch(e){window.prompt('請複製活動分享文字',shareText);}};window.addEventListener('pagehide',stopCamera);modeSet('selfie');showStep(1);
 </script></body></html>
